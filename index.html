@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para meu vine ♡</title>
+    <link href="https://fonts.googleapis.com/css2?family=Sacramento&family=Dancing+Script:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{
+            min-height:100vh;
+            background:linear-gradient(135deg,#ffeef8,#ffbbe6,#ff99d4);
+            font-family:'Poppins',sans-serif;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            position:relative;
+            padding:20px;
+        }
+        .falling{
+            position:absolute;
+            top:-60px;
+            font-size:2.5rem;
+            animation:fall linear infinite;
+            pointer-events:none;
+        }
+        @keyframes fall{
+            to{transform:translateY(110vh) rotate(720deg);opacity:0;}
+        }
+        .card{
+            background:rgba(255,255,255,0.98);
+            padding:35px 25px;
+            border-radius:30px;
+            width:100%;
+            max-width:380px;
+            text-align:center;
+            box-shadow:0 20px 50px rgba(255,105,180,0.5);
+            border:4px solid #ff69b4;
+        }
+        h1{
+            font-family:'Sacramento',cursive;
+            font-size:5.8rem;
+            color:#ff1493;
+            margin:0;
+        }
+        .subtitle{
+            font-size:1.5rem;
+            color:#d63384;
+            margin:8px 0 15px;
+            font-weight:600;
+        }
+        .bigheart{
+            font-size:4.8rem;
+            animation:pulse 2s infinite;
+            margin:12px 0;
+        }
+        @keyframes pulse{
+            0%,100%{transform:scale(1);}
+            50%{transform:scale(1.25);}
+        }
+        .text{
+            font-size:1.38rem;
+            line-height:1.8;
+            color:#993366;
+            margin:20px 0;
+        }
+        .assinatura{
+            font-family:'Dancing Script',cursive;
+            font-size:3.4rem;
+            color:#ff1493;
+            margin-top:25px;
+        }
+        .footer{
+            margin-top:20px;
+            color:#ff69b4;
+            font-size:0.95rem;
+            font-weight:600;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>vini</h1>
+        <p class="subtitle">meu amor, meu tudo ♡</p>
+        <div class="bigheart">♡</div>
+
+        <div class="text">
+            v<br><br>
+            A
+        </div>
+
+        <div class="assinatura">— bb ♡</div>
+        <div class="footer">ta bom</div>
+    </div>
+
+    <script>
+        const symbols = ['♡','♥','🌸','✨','🌷','💕','💖','🩷'];
+        const colors = ['#ff69b4','#ff1493','#ff99cc','#ff85c0'];
+        setInterval(()=>{
+            const e=document.createElement('div');
+            e.classList.add('falling');
+            e.innerHTML=symbols[Math.floor(Math.random()*symbols.length)];
+            e.style.left=Math.random()*100+'vw';
+            e.style.color=colors[Math.floor(Math.random()*colors.length)];
+            e.style.animationDuration=Math.random()*6+5+'s';
+            document.body.appendChild(e);
+            setTimeout(()=>e.remove(),12000);
+        },320);
+    </script>
+</body>
+</html>
